@@ -4,19 +4,8 @@ AssistBall is a Windows desktop AI assistant that captures the current screen, g
 
 ## Architecture
 
-```text
-Electron floating ball
-        |
-        +--> screenshot capture
-        |
-        +--> local FastAPI backend
-                 |
-                 +--> /suggest       -> 2 proactive suggestions
-                 +--> /ask           -> normal answer
-                 +--> /ask/stream    -> streaming answer
-                 |
-                 +--> Claude / OpenAI / Gemini / Mock
-```
+
+![Architecture diagram](architecture.png)
 
 The Electron main process owns the backend API key. The renderer only communicates with Electron through a context-isolated preload bridge.
 
